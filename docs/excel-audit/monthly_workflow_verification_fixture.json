@@ -1,0 +1,226 @@
+{
+  "fixtureId": "monthly-workflow-verification-001",
+  "auditDate": "2026-08-26",
+  "purpose": "READ_ONLY_TEST_FIXTURE for monthly opening, closing, finalization, status, and CF-001 carry-forward verification",
+  "sourceWorkbook": "Modern_MIS-2_Report_Syste.xlsm",
+  "executionPolicy": {
+    "sourceWorkbookModified": false,
+    "vbaExecuted": false,
+    "excelOpened": false,
+    "productionCodeModified": false,
+    "status": "VERIFIED"
+  },
+  "evidenceLevels": {
+    "VERIFIED": "Directly observed in the workbook package, prior audit artifacts, or current test contract.",
+    "EXPECTED": "Behavior this fixture requires from a future monthly workflow implementation or test.",
+    "INFERRED": "A plausible interpretation supported by names/messages but not proven by runtime observation.",
+    "UNKNOWN": "Not recoverable from the non-executing evidence currently available."
+  },
+  "knownVerifiedBehavior": [
+    {
+      "id": "excel-monthly-columns",
+      "status": "VERIFIED",
+      "evidence": "MONTHLY_CONTROL!A5:I5 labels are Union, Year, Previous Month, Previous Closing, Current Month, Current Opening, Current Closing, Status, Auto Flow."
+    },
+    {
+      "id": "excel-current-opening-formula",
+      "status": "VERIFIED",
+      "evidence": "MONTHLY_CONTROL!F6:F19 contain same-row formulas D6:D19, and the inspected cached result is 0 for every row."
+    },
+    {
+      "id": "excel-status-formula",
+      "status": "VERIFIED",
+      "evidence": "MONTHLY_CONTROL!H6:H19 use IF(Grow=\"\",\"OPEN\",\"SAVED\")."
+    },
+    {
+      "id": "excel-auto-flow-formula",
+      "status": "VERIFIED",
+      "evidence": "MONTHLY_CONTROL!I6:I19 use IF(Frow=0,\"AUTO\",\"CHECK\")."
+    },
+    {
+      "id": "excel-inspected-period",
+      "status": "VERIFIED",
+      "evidence": "Rows 6:19 contain 14 union records with Year 2026, Previous Month July, Current Month August, and cached zero values for Previous Closing, Current Opening, and Current Closing."
+    },
+    {
+      "id": "vba-open-next-month",
+      "status": "VERIFIED_STRING_EVIDENCE",
+      "evidence": "vbaProject.bin contains OpenNextMonth and the message Next month opened. Previous Closing has been carried to Opening."
+    },
+    {
+      "id": "vba-monthly-status-identifiers",
+      "status": "VERIFIED_STRING_EVIDENCE",
+      "evidence": "vbaProject.bin contains FinalizeMonth, SyncMonthlyControl, Finalized, SAVED, and OPEN-related strings."
+    },
+    {
+      "id": "cf001-software-contract",
+      "status": "VERIFIED",
+      "evidence": "The current CF-001 test contract requires adjacent periods, union-specific carry-forward, null passthrough, and overwrite protection."
+    }
+  ],
+  "fixtureState": {
+    "unionId": "union-1",
+    "previousPeriod": {
+      "year": 2026,
+      "month": 7,
+      "label": "Previous Month",
+      "closing": "100",
+      "finalized": false,
+      "saved": true,
+      "status": "SAVED"
+    },
+    "currentPeriod": {
+      "year": 2026,
+      "month": 8,
+      "label": "Current Month",
+      "openingBeforeCarryForward": null,
+      "openingAfterCarryForward": "100",
+      "closing": null,
+      "finalized": false,
+      "saved": false,
+      "status": "OPEN"
+    },
+    "nextPeriodExpectation": {
+      "year": 2026,
+      "month": 9,
+      "label": "Next month",
+      "openingSource": "Current Month closing",
+      "opening": "UNKNOWN_UNTIL_CURRENT_CLOSING_IS_SET_AND_OPEN_NEXT_MONTH_IS_OBSERVED"
+    },
+    "fixtureStateStatus": "EXPECTED_TEST_STATE; not a claim about a live Excel workbook"
+  },
+  "expectedBehavior": [
+    {
+      "id": "carry-forward",
+      "status": "EXPECTED",
+      "rule": "Current Opening equals Previous Closing for one union when Current Month is the next calendar month."
+    },
+    {
+      "id": "period-chain",
+      "status": "EXPECTED",
+      "rule": "Previous period Current Closing becomes the next period Previous Closing, then becomes the following period Current Opening."
+    },
+    {
+      "id": "open-status",
+      "status": "EXPECTED_FROM_VERIFIED_FORMULA",
+      "rule": "Current status is OPEN when Current Closing is empty and SAVED when Current Closing is non-empty."
+    },
+    {
+      "id": "finalized-status",
+      "status": "EXPECTED; EXCEL_RUNTIME_UNKNOWN",
+      "rule": "Finalization should prevent ordinary edits and leave a traceable finalized/saved state without changing prior-period values."
+    },
+    {
+      "id": "open-next-month",
+      "status": "INFERRED_EXPECTATION",
+      "rule": "OpenNextMonth should create or activate the next period and carry the current period closing into its opening for the same union."
+    },
+    {
+      "id": "no-cross-union-copy",
+      "status": "EXPECTED",
+      "rule": "A closing from one union must never populate another union's opening."
+    }
+  ],
+  "unknownExcelCellMappings": [
+    { "concept": "Previous Month", "cell": "UNKNOWN", "status": "UNKNOWN" },
+    { "concept": "Previous Closing", "cell": "MONTHLY_CONTROL column D by verified header/formula context; exact VBA source range UNKNOWN", "status": "PARTIALLY_VERIFIED" },
+    { "concept": "Current Opening", "cell": "MONTHLY_CONTROL column F by verified header/formula context; exact VBA OpenNextMonth target UNKNOWN", "status": "PARTIALLY_VERIFIED" },
+    { "concept": "Current Closing", "cell": "MONTHLY_CONTROL column G by verified header context; producing report/input cells UNKNOWN", "status": "PARTIALLY_VERIFIED" },
+    { "concept": "Next month opening", "cell": "UNKNOWN", "status": "UNKNOWN" },
+    { "concept": "Finalized flag or storage", "cell": "UNKNOWN", "status": "UNKNOWN" },
+    { "concept": "Saved flag or persistence event", "cell": "UNKNOWN; H is a derived status formula in the inspected sheet", "status": "PARTIALLY_VERIFIED" },
+    { "concept": "OpenNextMonth source and destination ranges", "cell": "UNKNOWN", "status": "UNKNOWN" }
+  ],
+  "edgeCasesRequiringConfirmation": [
+    { "id": "december-to-january", "question": "Does December Current Closing carry to January of the next year?", "status": "SOFTWARE_TESTED; EXCEL_RUNTIME_UNKNOWN" },
+    { "id": "non-adjacent-month", "question": "Does OpenNextMonth refuse or repair a skipped month?", "status": "UNKNOWN" },
+    { "id": "empty-closing", "question": "Does an empty Previous Closing produce an empty Current Opening rather than zero or an invented value?", "status": "SOFTWARE_TESTED; EXCEL_RUNTIME_UNKNOWN" },
+    { "id": "conflicting-opening", "question": "Does the Excel workflow refuse overwrite when Current Opening differs from Previous Closing?", "status": "SOFTWARE_TESTED; EXCEL_RUNTIME_UNKNOWN" },
+    { "id": "repeat-open", "question": "Is repeating OpenNextMonth idempotent when Current Opening already equals Previous Closing?", "status": "SOFTWARE_TESTED; EXCEL_RUNTIME_UNKNOWN" },
+    { "id": "finalized-source", "question": "Can a finalized previous period be used as the carry-forward source, and can it be reopened?", "status": "UNKNOWN" },
+    { "id": "unsaved-closing", "question": "What happens when Current Closing exists in memory but the workbook has not been saved?", "status": "UNKNOWN" },
+    { "id": "union-isolation", "question": "Does the Excel macro select the same union key for source and destination?", "status": "UNKNOWN" },
+    { "id": "zero-closing", "question": "Does zero mean a valid closing, an empty value, or AUTO flow in every workflow path?", "status": "PARTIALLY_VERIFIED; I formula treats zero as AUTO" }
+  ],
+  "cf001TestCases": [
+    {
+      "id": "CF-001-T01",
+      "name": "July closing carries to August opening",
+      "given": "union-1, 2026-07 closing = 100, 2026-08 is the next calendar month",
+      "expected": "2026-08 Current Opening = 100",
+      "implementationStatus": "COVERED_BY_EXISTING_SOFTWARE_TEST",
+      "excelEvidenceStatus": "NOT_PROVEN_RUNTIME"
+    },
+    {
+      "id": "CF-001-T02",
+      "name": "December crosses the year boundary",
+      "given": "2026-12 closing = closing-dec, current period = 2027-01",
+      "expected": "2027-01 Current Opening = closing-dec",
+      "implementationStatus": "COVERED_BY_EXISTING_SOFTWARE_TEST",
+      "excelEvidenceStatus": "NOT_PROVEN_RUNTIME"
+    },
+    {
+      "id": "CF-001-T03",
+      "name": "Empty previous closing remains empty",
+      "given": "Previous Closing = null for an adjacent period",
+      "expected": "Current Opening = null; no invented total",
+      "implementationStatus": "COVERED_BY_EXISTING_SOFTWARE_TEST",
+      "excelEvidenceStatus": "UNKNOWN"
+    },
+    {
+      "id": "CF-001-T04",
+      "name": "Union-specific carry-forward",
+      "given": "union-a closing = 1 and union-b closing = 2 for otherwise identical periods",
+      "expected": "union-a opening = 1 and union-b opening = 2",
+      "implementationStatus": "COVERED_BY_EXISTING_SOFTWARE_TEST",
+      "excelEvidenceStatus": "UNKNOWN"
+    },
+    {
+      "id": "CF-001-T05",
+      "name": "Non-adjacent periods are rejected",
+      "given": "July previous period and September current period",
+      "expected": "Reject with next-calendar-month validation error",
+      "implementationStatus": "COVERED_BY_EXISTING_SOFTWARE_TEST",
+      "excelEvidenceStatus": "UNKNOWN"
+    },
+    {
+      "id": "CF-001-T06",
+      "name": "Conflicting current opening is protected",
+      "given": "Previous Closing = 100 and existing Current Opening = 999",
+      "expected": "Reject overwrite and preserve the existing value",
+      "implementationStatus": "COVERED_BY_EXISTING_SOFTWARE_TEST",
+      "excelEvidenceStatus": "UNKNOWN"
+    },
+    {
+      "id": "CF-001-T07",
+      "name": "OpenNextMonth advances the period chain",
+      "given": "Current period closing is finalized/saved as 100",
+      "expected": "Next month is opened for the same union with opening = 100",
+      "implementationStatus": "NOT_IMPLEMENTED_IN_FIXTURE; OBSERVATION NEEDED",
+      "excelEvidenceStatus": "INFERRED_FROM_MACRO_NAME_AND_MESSAGE"
+    },
+    {
+      "id": "CF-001-T08",
+      "name": "Status follows current closing",
+      "given": "Current Closing is empty, then non-empty",
+      "expected": "Status changes OPEN -> SAVED according to the verified H formula",
+      "implementationStatus": "DOCUMENTED_EXPECTATION; no workflow implementation added",
+      "excelEvidenceStatus": "FORMULA_VERIFIED; MACRO_RUNTIME_UNKNOWN"
+    },
+    {
+      "id": "CF-001-T09",
+      "name": "Finalized periods are not silently changed",
+      "given": "Previous period is finalized and saved",
+      "expected": "Carry-forward does not mutate the finalized source; behavior for destination must be confirmed",
+      "implementationStatus": "NOT_IMPLEMENTED_IN_FIXTURE",
+      "excelEvidenceStatus": "UNKNOWN"
+    }
+  ],
+  "finalAssessment": {
+    "cf001CanBeFinalized": false,
+    "excelEquivalent": false,
+    "decision": "ONE_FINAL_EXCEL_OBSERVATION_REQUIRED",
+    "reason": "The audit verifies same-row MONTHLY_CONTROL formulas and VBA intent strings, but not the OpenNextMonth runtime source/destination mapping, finalization rules, overwrite behavior, or period-chain mutation.",
+    "safestObservation": "With a disposable copy and macros handled under an authorized controlled procedure, record the exact cells before and after OpenNextMonth for one union, including Previous Closing, Current Opening, Current Closing, month/year, status, saved/finalized state, and a December-to-January case."
+  }
+}

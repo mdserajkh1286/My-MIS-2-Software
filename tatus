@@ -1,0 +1,101 @@
+ .gitignore                                         |    7 [32m+[m
+ ARCHITECTURE.md                                    | 1679 [32m+++++[m
+ MASTER_SPECIFICATION.md                            |  827 [32m+++[m
+ Modern_MIS-2_Report_Syste.xlsm                     |  Bin [31m0[m -> [32m283433[m bytes
+ MyExcelSoftware/README.md                          |    0
+ MyExcelSoftware/docs/MASTER_SPECIFICATION.md       |    0
+ SQL gemini-code.sql                                |   65 [32m+[m
+ docs/CURRENT_STATE_AUDIT.md                        |  220 [32m+[m
+ docs/EXCEL_AUDIT_REPORT.md                         |  376 [32m+[m
+ docs/EXCEL_BEHAVIOR_CORRELATION_AUDIT.md           |  360 [32m+[m
+ docs/FORMULA_MAPPING.md                            |  104 [32m+[m
+ docs/excel-audit/CF001_FINAL_BEHAVIOR.md           |   87 [32m+[m
+ docs/excel-audit/buttons_macros.json               |  124 [32m+[m
+ docs/excel-audit/control_macro_correlation.json    |   31 [32m+[m
+ docs/excel-audit/cross_sheet_dependencies.json     | 1124 [32m+++[m
+ docs/excel-audit/dropdown_inventory.json           |   50 [32m+[m
+ docs/excel-audit/formula_inventory.json            | 6690 [32m+++++++++++++++++[m
+ docs/excel-audit/input_output_map.json             | 7526 [32m++++++++++++++++++++[m
+ docs/excel-audit/merge_inventory.json              | 2138 [32m++++++[m
+ .../monthly_workflow_verification_fixture.json     |  226 [32m+[m
+ docs/excel-audit/named_ranges.json                 |   62 [32m+[m
+ docs/excel-audit/print_settings.json               |  374 [32m+[m
+ docs/excel-audit/validation_inventory.json         |   50 [32m+[m
+ docs/excel-audit/vba_behavior_findings.md          |   52 [32m+[m
+ docs/excel-audit/vba_project_inventory.json        |   63 [32m+[m
+ docs/excel-audit/workbook_inventory.json           | 1286 [32m++++[m
+ migrations/001_initial_schema.sql                  |  141 [32m+[m
+ migrations/002_indexes.sql                         |   17 [32m+[m
+ migrations/003_sessions.sql                        |   11 [32m+[m
+ package-lock.json                                  | 1679 [32m+++++[m
+ package.json                                       |   17 [32m+[m
+ scripts/audit-excel-workbook.mjs                   |  212 [32m+[m
+ scripts/extract-control-panel.mjs                  |   63 [32m+[m
+ scripts/extract-p1-correct.mjs                     |   73 [32m+[m
+ scripts/extract-p1-grid.mjs                        |   38 [32m+[m
+ scripts/extract-p1.mjs                             |  109 [32m+[m
+ scripts/extract-reports.mjs                        |  324 [32m+[m
+ scripts/extract-strings.mjs                        |   50 [32m+[m
+ scripts/find-headings.mjs                          |   19 [32m+[m
+ scripts/inspect-formulas.mjs                       |   15 [32m+[m
+ scripts/peek-cells.mjs                             |   10 [32m+[m
+ src/auth/errors.ts                                 |   18 [32m+[m
+ src/auth/index.ts                                  |   42 [32m+[m
+ src/auth/login.ts                                  |   98 [32m+[m
+ src/auth/password.ts                               |   39 [32m+[m
+ src/auth/permissions.ts                            |   69 [32m+[m
+ src/auth/session.ts                                |  123 [32m+[m
+ src/auth/types.ts                                  |   35 [32m+[m
+ src/auth/users.ts                                  |  335 [32m+[m
+ src/db/backup.ts                                   |  131 [32m+[m
+ src/db/connection.ts                               |   29 [32m+[m
+ src/db/index.ts                                    |   31 [32m+[m
+ src/db/migrate.ts                                  |  105 [32m+[m
+ src/db/types.ts                                    |   98 [32m+[m
+ src/formulas/calendar.ts                           |   35 [32m+[m
+ src/formulas/carryForward.ts                       |   66 [32m+[m
+ src/formulas/engine.ts                             |   50 [32m+[m
+ src/formulas/errors.ts                             |   15 [32m+[m
+ src/formulas/excelComparison.ts                    |   38 [32m+[m
+ src/formulas/index.ts                              |   46 [32m+[m
+ src/formulas/mapping.ts                            |   74 [32m+[m
+ src/formulas/monthlyControl.ts                     |   28 [32m+[m
+ src/formulas/types.ts                              |  130 [32m+[m
+ src/reports/templates/P1.json                      |    1 [32m+[m
+ src/reports/templates/P10.json                     |    1 [32m+[m
+ src/reports/templates/P2.json                      |    1 [32m+[m
+ src/reports/templates/P3.json                      |    1 [32m+[m
+ src/reports/templates/P4.json                      |    1 [32m+[m
+ src/reports/templates/P5.json                      |    1 [32m+[m
+ src/reports/templates/P6.json                      |    1 [32m+[m
+ src/reports/templates/P7.json                      |    1 [32m+[m
+ src/reports/templates/P8.json                      |    1 [32m+[m
+ src/reports/templates/P9.json                      |    1 [32m+[m
+ src/reports/templates/index.json                   |  331 [32m+[m
+ tests/auth/login.test.ts                           |  138 [32m+[m
+ tests/auth/password.test.ts                        |   27 [32m+[m
+ tests/auth/permissions.test.ts                     |   67 [32m+[m
+ tests/auth/session.test.ts                         |  119 [32m+[m
+ tests/auth/users.test.ts                           |  197 [32m+[m
+ tests/db/backup.test.ts                            |  107 [32m+[m
+ tests/db/constraints.test.ts                       |  156 [32m+[m
+ tests/db/helpers.ts                                |  110 [32m+[m
+ tests/db/migrate.test.ts                           |   90 [32m+[m
+ tests/db/schema.test.ts                            |  260 [32m+[m
+ tests/formulas/carry-forward.test.ts               |  114 [32m+[m
+ tests/formulas/engine.test.ts                      |   88 [32m+[m
+ tests/formulas/mapping.test.ts                     |   77 [32m+[m
+ tests/formulas/monthly-control.test.ts             |   30 [32m+[m
+ tsconfig.json                                      |   13 [32m+[m
+ vitest.config.ts                                   |    8 [32m+[m
+ ...6\252\340\246\252\340\246\260 \340\247\247.jpg" |  Bin [31m0[m -> [32m2298028[m bytes
+ ...6\252\340\246\260 \340\247\247\340\247\246.jpg" |  Bin [31m0[m -> [32m1578114[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\250.jpg" |  Bin [31m0[m -> [32m2057674[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\251.jpg" |  Bin [31m0[m -> [32m2176729[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\252.jpg" |  Bin [31m0[m -> [32m2780768[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\253.jpg" |  Bin [31m0[m -> [32m2175837[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\254.jpg" |  Bin [31m0[m -> [32m1913284[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\255.jpg" |  Bin [31m0[m -> [32m2005756[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\256.jpg" |  Bin [31m0[m -> [32m1621133[m bytes
+ ...6\252\340\246\252\340\246\260 \340\247\257.jpg" |  Bin [31m0[m -> [32m1482986[m bytes
+ 100 files changed, 29876 insertions(+)

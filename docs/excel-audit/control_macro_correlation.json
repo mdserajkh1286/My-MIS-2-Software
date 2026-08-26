@@ -1,0 +1,31 @@
+{
+  "auditDate": "2026-08-26",
+  "source": "Modern_MIS-2_Report_Syste.xlsm",
+  "inspectionMode": "READ_ONLY_NON_EXECUTING",
+  "summary": {
+    "drawingFiles": 2,
+    "drawingObjects": 9,
+    "formButtons": 9,
+    "worksheetControlAssignments": 9,
+    "assignedMacrosWithNonEmptyNames": 9,
+    "status": "VERIFIED_FROM_OOXML_AND_VML"
+  },
+  "controls": [
+    { "worksheet": "CONTROL_PANEL", "worksheetFile": "sheet5.xml", "drawingFile": "drawing1.xml", "vmlFile": "vmlDrawing1.vml", "shapeId": "5125", "name": "Button 5", "caption": "DATA ENTRY", "anchor": "E18:F20", "macro": "[0]!DataEntryMode", "macroProcedure": "DataEntryMode", "evidence": "VERIFIED" },
+    { "worksheet": "CONTROL_PANEL", "worksheetFile": "sheet5.xml", "drawingFile": "drawing1.xml", "vmlFile": "vmlDrawing1.vml", "shapeId": "5126", "name": "Button 6", "caption": "EDITE LAYOUT", "anchor": "E21:F22", "macro": "[0]!LayoutEditMode", "macroProcedure": "LayoutEditMode", "evidence": "VERIFIED" },
+    { "worksheet": "CONTROL_PANEL", "worksheetFile": "sheet5.xml", "drawingFile": "drawing1.xml", "vmlFile": "vmlDrawing1.vml", "shapeId": "5127", "name": "Button 7", "caption": "SAVE", "anchor": "E24:F25", "macro": "[0]!SaveSystem", "macroProcedure": "SaveSystem", "evidence": "VERIFIED" },
+    { "worksheet": "CONTROL_PANEL", "worksheetFile": "sheet5.xml", "drawingFile": "drawing1.xml", "vmlFile": "vmlDrawing1.vml", "shapeId": "5130", "name": "Button 10", "caption": "ALL LOCK", "anchor": "F17:H20", "macro": "[0]!LockAllMode", "macroProcedure": "LockAllMode", "evidence": "VERIFIED" },
+    { "worksheet": "CONTROL_PANEL", "worksheetFile": "sheet5.xml", "drawingFile": "drawing1.xml", "vmlFile": "vmlDrawing1.vml", "shapeId": "5131", "name": "Button 11", "caption": "PDF", "anchor": "G22:H24", "macro": "[0]!PDFCurrentReport", "macroProcedure": "PDFCurrentReport", "evidence": "VERIFIED" },
+    { "worksheet": "Report-P1", "worksheetFile": "sheet6.xml", "drawingFile": "drawing2.xml", "vmlFile": "vmlDrawing2.vml", "shapeId": "10242", "name": "Button 2", "caption": "DATA ENTRY", "anchor": "B25:E26", "macro": "[0]!DataEntryMode", "macroProcedure": "DataEntryMode", "evidence": "VERIFIED" },
+    { "worksheet": "Report-P1", "worksheetFile": "sheet6.xml", "drawingFile": "drawing2.xml", "vmlFile": "vmlDrawing2.vml", "shapeId": "10244", "name": "Button 4", "caption": "EDITE LAYOUT", "anchor": "F25:I27", "macro": "[0]!LayoutEditMode", "macroProcedure": "LayoutEditMode", "evidence": "VERIFIED" },
+    { "worksheet": "Report-P1", "worksheetFile": "sheet6.xml", "drawingFile": "drawing2.xml", "vmlFile": "vmlDrawing2.vml", "shapeId": "10246", "name": "Button 6", "caption": "ALL LOCK", "anchor": "J24:N27", "macro": "[0]!LockAllMode", "macroProcedure": "LockAllMode", "evidence": "VERIFIED" },
+    { "worksheet": "Report-P1", "worksheetFile": "sheet6.xml", "drawingFile": "drawing2.xml", "vmlFile": "vmlDrawing2.vml", "shapeId": "10248", "name": "Button 8", "caption": "PDF", "anchor": "O25:R27", "macro": "[0]!PDFCurrentReport", "macroProcedure": "PDFCurrentReport", "evidence": "VERIFIED" }
+  ],
+  "drawingObjectProperties": {
+    "allObjects": "VERIFIED: xdr:twoCellAnchor objects have cNvPr IDs/names and visible text.",
+    "macroAttribute": "VERIFIED: drawing shape macro attributes are empty; assignments are carried by worksheet control/controlPr and VML x:FmlaMacro records.",
+    "controlProperties": "VERIFIED: all nine ctrlProps records have objectType=Button and lockText=1.",
+    "controlRelationshipTargets": "VERIFIED: sheet5 relationships rId4-rId8 target ctrlProp1.xml-ctrlProp5.xml; sheet6 relationships rId4-rId8 target ctrlProp6.xml-ctrlProp9.xml, with rId numbering shifted by the drawing/printer/VML relationships.",
+    "unknowns": "UNKNOWN: ActiveX controls, if any outside these form buttons; runtime event behavior; exact relationship semantics after Excel opens the workbook."
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "sheet": "LOGIN",
+    "attributes": {
+      "type": "list",
+      "sqref": "C10",
+      "xr:uid": "{00000000-0002-0000-0000-000000000000}"
+    },
+    "body": "<formula1>\"Admin,Union User\"</formula1>"
+  },
+  {
+    "sheet": "LOGIN",
+    "attributes": {
+      "type": "list",
+      "sqref": "C12",
+      "xr:uid": "{00000000-0002-0000-0000-000001000000}"
+    },
+    "body": "<formula1>\"ALL,ইউনিয়ন-১,ইউনিয়ন-২,ইউনিয়ন-৩,ইউনিয়ন-৪,ইউনিয়ন-৫\"</formula1>"
+  },
+  {
+    "sheet": "CONTROL_PANEL",
+    "attributes": {
+      "type": "list",
+      "allowBlank": "1",
+      "sqref": "B7",
+      "xr:uid": "{00000000-0002-0000-0400-000000000000}"
+    },
+    "body": "<formula1>\"ইউনিয়ন-১,ইউনিয়ন-২,ইউনিয়ন-৩,ইউনিয়ন-৪,ইউনিয়ন-৫\"</formula1>"
+  },
+  {
+    "sheet": "CONTROL_PANEL",
+    "attributes": {
+      "type": "list",
+      "allowBlank": "1",
+      "sqref": "B8",
+      "xr:uid": "{00000000-0002-0000-0400-000001000000}"
+    },
+    "body": "<formula1>\"জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর\"</formula1>"
+  },
+  {
+    "sheet": "CONTROL_PANEL",
+    "attributes": {
+      "type": "list",
+      "allowBlank": "1",
+      "sqref": "B10",
+      "xr:uid": "{00000000-0002-0000-0400-000002000000}"
+    },
+    "body": "<formula1>\"Admin,Union User\"</formula1>"
+  }
+]

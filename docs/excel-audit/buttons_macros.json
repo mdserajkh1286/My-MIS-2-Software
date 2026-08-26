@@ -1,0 +1,124 @@
+{
+  "drawingObjects": [
+    {
+      "file": "drawing1.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing1.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing1.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing1.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing1.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing2.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing2.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing2.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "drawing2.xml",
+      "type": "drawing-anchor",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    }
+  ],
+  "controls": [
+    {
+      "file": "ctrlProp1.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp2.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp3.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp4.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp5.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp6.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp7.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp8.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    },
+    {
+      "file": "ctrlProp9.xml",
+      "displayedText": "UNKNOWN",
+      "assignedMacro": "UNKNOWN",
+      "purpose": "UNKNOWN"
+    }
+  ],
+  "vbaProject": "PRESENT; procedures UNKNOWN"
+}

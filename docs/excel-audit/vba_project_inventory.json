@@ -1,0 +1,63 @@
+{
+  "auditDate": "2026-08-26",
+  "source": "Modern_MIS-2_Report_Syste.xlsm",
+  "inspectionMode": "READ_ONLY_NON_EXECUTING",
+  "sourceWorkbookModified": false,
+  "vbaBinary": {
+    "packagePath": "xl/vbaProject.bin",
+    "present": true,
+    "sizeBytes": 241152,
+    "sha256": "8F6F0CD677AA41DD898AEE3F6B59728D5648D8D792B4EE31A209A32D29010B15",
+    "evidence": "VERIFIED: OOXML package part exists and was hashed; no VBA was executed."
+  },
+  "project": {
+    "name": "VBAProject",
+    "status": "VERIFIED_STRING_METADATA",
+    "evidence": "The printable byte strings contain Name=VBAProject and VBAProject."
+  },
+  "modules": [
+    { "name": "Module1", "status": "VERIFIED_STRING_METADATA" },
+    { "name": "Module2", "status": "VERIFIED_STRING_METADATA" },
+    { "name": "Module3", "status": "VERIFIED_STRING_METADATA" },
+    { "name": "Module4", "status": "VERIFIED_STRING_METADATA" },
+    { "name": "Module5", "status": "VERIFIED_STRING_METADATA" },
+    { "name": "UnionReportSystem", "status": "VERIFIED_STRING_METADATA" }
+  ],
+  "procedureIdentifiers": [
+    { "name": "Workbook_Open", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "DataEntryMode", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "LayoutEditMode", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "SaveSystem", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "LockAllMode", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "PDFCurrentReport", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "CloseDataEntryMode", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "CloseReportDataEntry", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "OpenNextMonth", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "FinalizeMonth", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "SyncMonthlyControl", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "SaveReport", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "SaveReportSystem", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "PrintAllReportsAndProjections", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "PrintCurrentReport", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "PrintCurrentReportOnePage", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "ExportCurrentReportPDF", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "ProtectCurrentReport", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "UnprotectReport", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "ProtectAllSystemSheets", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" },
+    { "name": "UnprotectAllSystemSheets", "evidence": "VERIFIED_STRING_METADATA", "declarationBoundary": "UNKNOWN" }
+  ],
+  "relevantStrings": [
+    { "value": "Opening from previous closing", "status": "VERIFIED_STRING_METADATA" },
+    { "value": "Next month opened. Previous Closing has been carried to Opening.", "status": "VERIFIED_STRING_METADATA" },
+    { "value": "Closing for current month", "status": "VERIFIED_STRING_METADATA" },
+    { "value": "Finalize this union for the current month?", "status": "VERIFIED_STRING_METADATA" },
+    { "value": "Month finalized and workbook saved.", "status": "VERIFIED_STRING_METADATA" },
+    { "value": "MONTHLY_CONTROL", "status": "VERIFIED_STRING_METADATA" },
+    { "value": "Printed: 10 Reports + 2 Projections = 12 pages.", "status": "VERIFIED_STRING_METADATA" }
+  ],
+  "limitations": [
+    "INFERRED: identifiers that match procedure names are likely VBA procedures, but this audit did not decompress or execute VBA source.",
+    "UNKNOWN: exact module ownership, declaration signatures, call graph, branches, error handling, and runtime side effects.",
+    "UNKNOWN: whether every recovered identifier is currently callable or is only a retained string/reference."
+  ]
+}
