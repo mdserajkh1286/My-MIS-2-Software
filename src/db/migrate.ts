@@ -39,28 +39,33 @@ export function listMigrationFiles(migrationsDir: string): string[] {
     .sort((a, b) => parseVersion(a) - parseVersion(b) || a.localeCompare(b));
 }
 
-export function getAppliedMigrations(db: DatabaseSync): SchemaMigration[] {
+export function getAppliedMigrations(
+  db: DatabaseSync
+): SchemaMigration[] {
   const table = db
     .prepare(
-      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'",
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'"
     )
-    .get();
+    .get() as unknown;
+
   if (!table) {
     return [];
   }
 
   return db
     .prepare(
-      "SELECT version, name, applied_at FROM schema_migrations ORDER BY version ASC",
+      "SELECT version, name, applied_at FROM schema_migrations ORDER BY version ASC"
     )
-    .all() as SchemaMigration[];
+    .all() as unknown as SchemaMigration[];
 }
 
 export function getSchemaVersion(db: DatabaseSync): number {
   const applied = getAppliedMigrations(db);
+
   if (applied.length === 0) {
     return 0;
   }
+
   return applied[applied.length - 1].version;
 }
 

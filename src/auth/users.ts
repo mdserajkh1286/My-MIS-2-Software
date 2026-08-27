@@ -208,7 +208,7 @@ export function listUsers(db: DatabaseSync, sessionId: string): PublicUser[] {
   requireAdminActor(db, sessionId);
   const rows = db
     .prepare("SELECT * FROM users ORDER BY username ASC")
-    .all() as UserRow[];
+   .all() as unknown as UserRow[];
   return rows.map(toPublicUser);
 }
 
