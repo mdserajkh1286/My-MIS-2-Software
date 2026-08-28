@@ -21,7 +21,7 @@ function loginView(setupRequired) {
 
 async function dashboard(user) {
   const reports = await api("/api/reports");
-  app.innerHTML = `<header><div><h1>Union MIS</h1><p class="muted">Signed in as ${escapeHtml(user.username)} (${user.role === "admin" ? "Admin" : "Union User"})</p></div><button id="logout" class="secondary">Sign out</button></header><section class="card"><h2>Reports</h2><p class="muted">The audited P1–P10 template metadata is available. Formula cells remain read-only and undocumented formula behavior is intentionally not evaluated.</p><div class="grid" id="reports"></div></section>`;
+  app.innerHTML = `<header><div><h1>Union MIS</h1><p class="muted">Signed in as ${escapeHtml(user.username)} (${user.role === "admin" ? "Admin" : "Union User"})</p></div><button id="logout" class="secondary">Sign out</button></header>${user.role === "admin" ? `<section class="card"><h2>Administration</h2><form id="union-form"><label>New union</label><input id="union-name" required><button>Create union</button></form><form id="user-form"><label>Union User username</label><input id="user-name" required><label>Password</label><input id="user-password" type="password" required><label>Assigned union</label><select id="user-union" required></select><button>Create Union User</button></form><p id="admin-error" class="error"></p></section>` : ""}<section class="card"><h2>Reports</h2><p class="muted">The audited P1–P10 template metadata is available. Formula cells remain read-only and undocumented formula behavior is intentionally not evaluated.</p><div class="grid" id="reports"></div></section>`;
   const container = document.querySelector("#reports");
   reports.sheets.forEach((report) => {
     const button = document.createElement("button"); button.className = "report";
@@ -29,6 +29,16 @@ async function dashboard(user) {
     button.addEventListener("click", () => showReport(report.id)); container.append(button);
   });
   document.querySelector("#logout").addEventListener("click", async () => { await api("/api/logout", { method: "POST" }); await loadApp(); });
+  if (user.role === "admin") await setupAdminForms();
+}
+
+async function setupAdminForms() {
+  const unions = (await api("/api/unions")).unions;
+  const select = document.querySelector("#user-union");
+  unions.forEach((union) => { const option = document.createElement("option"); option.value = union.id; option.textContent = union.name; select.append(option); });
+  const showError = (reason) => { document.querySelector("#admin-error").textContent = reason.message; };
+  document.querySelector("#union-form").addEventListener("submit", async (event) => { event.preventDefault(); try { await api("/api/unions", { method: "POST", body: JSON.stringify({ name: document.querySelector("#union-name").value }) }); await loadApp(); } catch (reason) { showError(reason); } });
+  document.querySelector("#user-form").addEventListener("submit", async (event) => { event.preventDefault(); try { await api("/api/users", { method: "POST", body: JSON.stringify({ username: document.querySelector("#user-name").value, password: document.querySelector("#user-password").value, role: "union_user", unionId: select.value }) }); document.querySelector("#user-form").reset(); } catch (reason) { showError(reason); } });
 }
 
 async function showReport(id) {

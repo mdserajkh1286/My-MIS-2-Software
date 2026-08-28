@@ -101,4 +101,16 @@ When a later Excel audit fills in `exactFormula`, `cellAddress`, and a verified 
 - `compareToKnownExcelResults` returns `status: "unavailable"` while `knownExcelResult` is **UNKNOWN**.
 - No `SUM`, `IF`, or A1 parser is included, because those formulas are not in `MASTER_SPECIFICATION.md`.
 
+## 6. Audited MONTHLY_CONTROL formulas
+
+`docs/excel-audit/formula_inventory.json` verifies the following formula families in every row from 6 through 19. They are implemented as dedicated typed functions; the engine does not add a general-purpose Excel parser.
+
+| ID | Cells | Exact audited formula | Runtime result |
+|---|---|---|---|
+| `MC-OPENING` | `F6:F19` | `Drow` | Same-row Previous Closing |
+| `MC-STATUS` | `H6:H19` | `IF(Grow="","OPEN","SAVED")` | `OPEN` for empty Current Closing; otherwise `SAVED` |
+| `MC-AUTO-FLOW` | `I6:I19` | `IF(Frow=0,"AUTO","CHECK")` | `AUTO` only for numeric zero Current Opening; otherwise `CHECK` |
+
+The audited workbook cached values are `0`, `SAVED`, and `AUTO`, respectively. They are not universal runtime expected values, so Excel comparison remains unavailable for supplied runtime values.
+
 **END OF FORMULA_MAPPING.md**

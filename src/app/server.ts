@@ -2,12 +2,13 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AuthError, bootstrapAdmin, getAuthenticatedUser, login, logout } from "../auth/index.ts";
+import { AuthError, bootstrapAdmin, createUser, getAuthenticatedUser, login, logout } from "../auth/index.ts";
 import { checkIntegrity, migrate, openDatabase } from "../db/index.ts";
+import { getReportTemplate, listReportTemplates } from "../reports/index.ts";
+import { createUnion, listAccessibleUnions } from "../unions/index.ts";
 
 const projectRoot = join(fileURLToPath(new URL("../..", import.meta.url)));
 const publicDir = join(projectRoot, "src", "app", "public");
-const templatesDir = join(projectRoot, "src", "reports", "templates");
 const dbPath = process.env.MIS_DB_PATH ?? join(projectRoot, "data", "mis.sqlite");
 const port = Number.parseInt(process.env.PORT ?? "3000", 10);
 const db = openDatabase(dbPath);
@@ -15,7 +16,7 @@ migrate(db);
 
 type JsonObject = Record<string, unknown>;
 
-function sendJson(response: ServerResponse, status: number, body: JsonObject): void {
+function sendJson(response: ServerResponse, status: number, body: unknown): void {
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
   response.end(JSON.stringify(body));
 }
@@ -109,14 +110,28 @@ const server = createServer(async (request, response) => {
       return sendJson(response, 200, { ok: true });
     }
     if (request.method === "GET" && url.pathname === "/api/me") return sendJson(response, 200, { user: getAuthenticatedUser(db, sessionId(request)) });
+    if (request.method === "GET" && url.pathname === "/api/unions") return sendJson(response, 200, { unions: listAccessibleUnions(db, sessionId(request)) });
+    if (request.method === "POST" && url.pathname === "/api/unions") {
+      const body = await readJson(request);
+      return sendJson(response, 201, { union: createUnion(db, sessionId(request), stringField(body, "name")) });
+    }
+    if (request.method === "POST" && url.pathname === "/api/users") {
+      const body = await readJson(request);
+      const role = stringField(body, "role");
+      if (role !== "admin" && role !== "union_user") throw new AuthError("VALIDATION", "Invalid role");
+      const unionId = role === "union_user" ? stringField(body, "unionId") : null;
+      return sendJson(response, 201, { user: await createUser(db, sessionId(request), { username: stringField(body, "username"), password: stringField(body, "password"), role, unionId }) });
+    }
     if (request.method === "GET" && url.pathname === "/api/reports") {
       getAuthenticatedUser(db, sessionId(request));
-      return sendJson(response, 200, JSON.parse(readFileSync(join(templatesDir, "index.json"), "utf8")) as JsonObject);
+      return sendJson(response, 200, { sheets: listReportTemplates() });
     }
     if (request.method === "GET" && /^\/api\/reports\/P(?:10|[1-9])$/.test(url.pathname)) {
       getAuthenticatedUser(db, sessionId(request));
       const id = url.pathname.split("/").pop();
-      return sendJson(response, 200, JSON.parse(readFileSync(join(templatesDir, `${id}.json`), "utf8")) as JsonObject);
+      const template = id ? getReportTemplate(id) : null;
+      if (!template) throw new AuthError("NOT_FOUND", "Report template not found");
+      return sendJson(response, 200, template);
     }
     if (request.method === "GET" && url.pathname === "/app.js") return sendFile(response, "app.js", "text/javascript; charset=utf-8");
     if (request.method === "GET" && url.pathname === "/styles.css") return sendFile(response, "styles.css", "text/css; charset=utf-8");

@@ -8,8 +8,13 @@ import {
 } from "../../src/formulas/index.ts";
 
 describe("calculation engine", () => {
-  it("exposes only formula ids documented in MASTER_SPECIFICATION.md", () => {
-    expect(documentedFormulaIds()).toEqual(["CF-001"]);
+  it("exposes only documented and audited formula ids", () => {
+    expect(documentedFormulaIds()).toEqual([
+      "CF-001",
+      "MC-OPENING",
+      "MC-STATUS",
+      "MC-AUTO-FLOW",
+    ]);
   });
 
   it("refuses undocumented Excel-like formulas instead of inventing them", () => {
@@ -45,6 +50,21 @@ describe("calculation engine", () => {
         },
       }),
     ).toThrowError(FormulaError);
+  });
+
+  it("evaluates the audited MONTHLY_CONTROL formulas", () => {
+    expect(evaluateDocumentedFormula({
+      formulaId: "MC-OPENING",
+      input: { previousClosing: 0 },
+    })).toMatchObject({ output: 0 });
+    expect(evaluateDocumentedFormula({
+      formulaId: "MC-STATUS",
+      input: { currentClosing: "" },
+    })).toMatchObject({ output: "OPEN" });
+    expect(evaluateDocumentedFormula({
+      formulaId: "MC-AUTO-FLOW",
+      input: { currentOpening: 0 },
+    })).toMatchObject({ output: "AUTO" });
   });
 });
 

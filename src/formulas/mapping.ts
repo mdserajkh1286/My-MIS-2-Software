@@ -1,6 +1,9 @@
 import {
   CARRY_FORWARD_FORMULA_ID,
   FORMULA_SOURCE,
+  MONTHLY_AUTO_FLOW_FORMULA_ID,
+  MONTHLY_OPENING_FORMULA_ID,
+  MONTHLY_STATUS_FORMULA_ID,
   REPORT_SHEETS,
   type FormulaAuditRecord,
   type UnknownFromSpec,
@@ -33,6 +36,51 @@ export const CARRY_FORWARD_FORMULA: FormulaAuditRecord = {
   documented: true,
 };
 
+export const MONTHLY_OPENING_FORMULA: FormulaAuditRecord = {
+  id: MONTHLY_OPENING_FORMULA_ID,
+  sourceSection: "docs/excel-audit/CF001_FINAL_BEHAVIOR.md",
+  sheet: "MONTHLY_CONTROL",
+  cellAddress: "F6:F19",
+  exactFormula: "Drow",
+  inputCellsOrRanges: ["D6:D19 (Previous Closing)"],
+  outputCell: "F6:F19 (Current Opening)",
+  dependency: "Same-row Previous Closing",
+  formulaType: "reference",
+  protectionStatus: PROTECTION_FROM_SPEC,
+  knownExcelResult: "UNKNOWN",
+  documented: true,
+};
+
+export const MONTHLY_STATUS_FORMULA: FormulaAuditRecord = {
+  id: MONTHLY_STATUS_FORMULA_ID,
+  sourceSection: "docs/excel-audit/CF001_FINAL_BEHAVIOR.md",
+  sheet: "MONTHLY_CONTROL",
+  cellAddress: "H6:H19",
+  exactFormula: 'IF(Grow="","OPEN","SAVED")',
+  inputCellsOrRanges: ["G6:G19 (Current Closing)"],
+  outputCell: "H6:H19 (Status)",
+  dependency: "Same-row Current Closing",
+  formulaType: "conditional",
+  protectionStatus: PROTECTION_FROM_SPEC,
+  knownExcelResult: "UNKNOWN",
+  documented: true,
+};
+
+export const MONTHLY_AUTO_FLOW_FORMULA: FormulaAuditRecord = {
+  id: MONTHLY_AUTO_FLOW_FORMULA_ID,
+  sourceSection: "docs/excel-audit/CF001_FINAL_BEHAVIOR.md",
+  sheet: "MONTHLY_CONTROL",
+  cellAddress: "I6:I19",
+  exactFormula: 'IF(Frow=0,"AUTO","CHECK")',
+  inputCellsOrRanges: ["F6:F19 (Current Opening)"],
+  outputCell: "I6:I19 (Auto Flow)",
+  dependency: "Same-row Current Opening",
+  formulaType: "conditional",
+  protectionStatus: PROTECTION_FROM_SPEC,
+  knownExcelResult: "UNKNOWN",
+  documented: true,
+};
+
 export function unknownReportFormula(sheet: string): FormulaAuditRecord {
   return {
     id: `${sheet}:UNKNOWN`,
@@ -59,7 +107,12 @@ export const EXCEL_SHEET_FORMULAS: FormulaAuditRecord[] = [
   unknownReportFormula("Projection-2"),
 ];
 
-export const DOCUMENTED_FORMULAS: FormulaAuditRecord[] = [CARRY_FORWARD_FORMULA];
+export const DOCUMENTED_FORMULAS: FormulaAuditRecord[] = [
+  CARRY_FORWARD_FORMULA,
+  MONTHLY_OPENING_FORMULA,
+  MONTHLY_STATUS_FORMULA,
+  MONTHLY_AUTO_FLOW_FORMULA,
+];
 
 export function listDocumentedFormulas(): FormulaAuditRecord[] {
   return [...DOCUMENTED_FORMULAS];

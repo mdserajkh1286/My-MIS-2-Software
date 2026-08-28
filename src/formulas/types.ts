@@ -48,6 +48,12 @@ export interface CarryForwardOutput {
   excelComparison: ExcelComparison;
 }
 
+export interface MonthlyFormulaOutput<T> {
+  formulaId: MonthlyFormulaId;
+  output: T;
+  excelComparison: ExcelComparison;
+}
+
 export type MonthlyValue = string | number | null;
 
 export type ExcelCellValue = string | number | boolean | null | undefined;
@@ -57,6 +63,14 @@ export type MonthlyStatus = "OPEN" | "SAVED";
 export type MonthlyAutoFlow = "AUTO" | "CHECK";
 
 export const CARRY_FORWARD_FORMULA_ID = "CF-001" as const;
+export const MONTHLY_OPENING_FORMULA_ID = "MC-OPENING" as const;
+export const MONTHLY_STATUS_FORMULA_ID = "MC-STATUS" as const;
+export const MONTHLY_AUTO_FLOW_FORMULA_ID = "MC-AUTO-FLOW" as const;
+
+export type MonthlyFormulaId =
+  | typeof MONTHLY_OPENING_FORMULA_ID
+  | typeof MONTHLY_STATUS_FORMULA_ID
+  | typeof MONTHLY_AUTO_FLOW_FORMULA_ID;
 
 export const REPORT_SHEETS = [
   "Report-P1",

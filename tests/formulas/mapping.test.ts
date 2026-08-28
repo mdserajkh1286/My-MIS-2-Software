@@ -15,10 +15,13 @@ import {
 const mappingPath = join(process.cwd(), "docs", "FORMULA_MAPPING.md");
 
 describe("formula mapping", () => {
-  it("registers CF-001 as the only documented calculation", () => {
+  it("registers CF-001 and the audited MONTHLY_CONTROL calculations", () => {
     const documented = listDocumentedFormulas();
-    expect(documented).toHaveLength(1);
+    expect(documented).toHaveLength(4);
     expect(documented[0]).toEqual(CARRY_FORWARD_FORMULA);
+    expect(documented.map((formula) => formula.id)).toEqual([
+      "CF-001", "MC-OPENING", "MC-STATUS", "MC-AUTO-FLOW",
+    ]);
     expect(CARRY_FORWARD_FORMULA.exactFormula).toBe(
       "Previous Month Closing → Next Month Opening",
     );
